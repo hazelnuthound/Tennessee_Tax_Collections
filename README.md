@@ -1,78 +1,34 @@
 # Tennessee_Tax_Collections
-Create time series of Tennessee Department of Revenue tax collection data
+Creates a long time series of Tennessee Department of Revenue tax collection data.  
+
+The [Named Link](https://www.tn.gov/revenue.html "Tennessee Department of Revenue") ("TNDOR") release data on tax collections on a monthly basis.  The earliest data availble on the TNDOR website as of November 2026 is for January 2004.  Data back to July 1998 is available through archive.org. 
+
+The TNDOR tax data is stored in Excel spreadsheets.  The read_excel function requires both the filename and name of the spreadsheet tab to import data.  If the filenames and spreadsheet tabs are consistently named, then importing data from all (over 300) files is relatively trivial.  Unfortunately, there are inconsistencies in the naming strucuture.  Dealing with the naming of spreadsheet tabs is the largest portion of the codebase.
+
+The script create_county_tax_df.R imports six tax measures for each monthly data file. 
+
+str_detect(str_to_lower(tax), "income") ~ "income",
+    Inheritance, Gift and Estate  - inheritance 
+    Business - business
+      state sales") ~ "state_sales",
+      "local sales") ~ "local_sales",
+     "realty") ~ "realty",
+   "motor vehicle") ~ "motor_vehicle",
+    "mixed drink") ~ "mixed_drink",
 
 
-# for sept 2016 forward, except July releases
-# Tab Pg1 Summary
-# Tab Pg2 FYTD Summary
-# Tabs Pg3, Pg4, Pg5 current month detail
-# Tabs Pg6, Pg7, Pg8 FYTD detail
-# Tab Pg9 Income
-# Tab Pg10 Motor Vehicle
-# Tab Pg11 Realty Transfer and Mortgage
-# Tab Pg12 State Sales #############
-# Tab Pg13 Local Sales ###############
-# Tab Pg14 Business - State and Local ###############
-# Tabs Pg15, Pg16 Tax by Classification (type of establishment) current month detail
-# Tabs Pg17, Pg18 Tax by Classification (type of establishment) FYTD detail
+March 2017, includes some taxes not available in the monthly spreadsheet data.  Unfortunately, is does not include mototr vehicle or realty taxes. 
+Go to Tax Collections & Reporting https://www.tn.gov/revenue/tax-resources/tax-collections-information.html
+
+Go to Tax Collections Dashboards https://www.tn.gov/revenue/tax-resources/tax-collections-information/tax-collections-dashboards.html
+
+Go to Monthly Tax Collection by County https://www.tn.gov/revenue/tax-resources/tax-collections-information/tax-collections-dashboards/monthly-tax-collection-by-county.html
 
 
-# for january 2015 - aug 2016, except July
-# Tab Pg1 Summary
-# Tab Pg2 FYTD Summary
-# Tabs Pg3, Pg4, Pg5 current month detail
-# Tabs Pg6, Pg7, Pg8 FYTD detail
-# Tab Pg9 Income
-# Tab Pg10 Inheritance, Gift & Estate
-# Tab Pg11 Motor Vehicle
-# Tab Pg12 Realty Tranfer and Mortgage
-# Tab Pg13 State Sales
-# Tab Pg14 Local Sales
-# Tabs Pg15, Pg16 Tax by Classification (type of establishment) current month detail
-# Tabs Pg17, Pg18 Tax by Classification (type of establishment) FYTD detail
+Choose Fiscal or Calendar Year data presentation.  Look near the top left corner of the map of Tennessee.
 
+Click "View Printable Version". Look near the top right corner of the map of Tennessee. 
 
-# For September 2014 through December 2014
-# Tab P01-1014 Summary
-# Tab P02-1014 FYTD Summary
-# Tabs P03-1014, P4-1014, P5-1014 current month detail
-# Tabs P06-1014, P7-1014, P8-1014 FYTD detail
-# Tab P09-1014 Income
-# Tab P10-1014 Inheritance, gift & Estate
-# Tab P11-1014 Motor Vehicle
-# Tab P12-1014 Realty Transfer and Mortgage
-# Tab P13-1014 State Sales
-# Tab P14-1014 Local Sales
-# Tabs P15-1014, P16-1014 Tax by Classification (type of establishment) current month detail
-# Tabs P17-1014, P18-1014 Tax by Classification (type of establishment) FYTD detail
+On the pulldown for Year, choose "All".
 
-
-#### For July 2000 through August 2014
-#### January 2002 uses lower case p for page prefix
-
-### July shift in 2014
-### No July shift before 2014
-# {monthyear} is two digit month and two digit year
-
-# Tab P01-{monthyear} Summary
-# Tab P02-{monthyear} FYTD Summary
-# Tabs P03-{monthyear}, P4-{monthyear}, P5-{monthyear} current month detail
-# Tabs P06-{monthyear}, P7-{monthyear}, P8-{monthyear} FYTD detail
-# Tab P09-{monthyear} Income
-# Tab P10-{monthyear} Inheritance, gift & Estate
-# Tab P11-{monthyear} Motor Vehicle
-# Tab P12-{monthyear} Realty Tranfer and Mortgage
-# Tab P13-{monthyear} State Sales
-# Tab P14-{monthyear} Local Sales
-# Tabs P15-{monthyear}, P16-{monthyear} Tax by Classification (type of establishment) current month detail
-# Tabs P17-{monthyear}, P18-{monthyear} Tax by Classification (type of establishment) FYTD detail
-
-
-# From  July 1998 to  June 2000
-# No July shift
-# Tab P11-{monthyear} Income
-# Tab P12-{monthyear} Inheritance
-# Tab P13-{monthyear} Motor Vehicle
-# Tab P14-{monthyear} Realty Tranfer and Mortgage
-# Tab P15-{monthyear} State Sales
-# Tab P16-{monthyear} Local Sales
+Click "Download Data". Select to download the data in csv format.  Note that the csv file is not encoded at UTF-8 but is encoded as UTF-16.  The read_csv function will throw an error unless the proper encoding is specified.
