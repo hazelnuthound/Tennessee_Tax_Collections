@@ -1,0 +1,383 @@
+tax, unified_name
+A-1 Tax, Franchise_11401-11403_Franchise
+A-2 Tax, Excise_11501-11503_Excise
+C-1Pre-Income Tax, Income_10601_PreIncome
+C-2 6% Tax, Income_10602_6_Percent
+C-3 Penalties & Interest, Income_10603_Penalty_Interest
+D-1 Inheritance, IGE_11601_Inheritance
+D-2 Gift Tax Class A, IGE_11602_Gift_Class_A
+D-3 Estate Tax, IGE_11603_Estate
+D-4 Generation Skip, IGE_11604_Generation_Skip
+D-5 Gift Tax Class B, IGE_11605_Gift_Class_B
+D-6 Pre-Gift Tax, IGE_11606_Pre_Gift
+D-7 Prepaid Inheritance, IGE_11607_Prepaid_Inheritance
+E-1 Tax, Gas_10201_Gas
+E-2 Gasoline Highway Users, Gas_10202_Gas_Highway_Users
+E-3 Hwy. Users Fuel Permits, Gas_10203_Gas Highway_Users_Fuel_Permits
+E-4 Crude Oil & Natural Gas, Gas_10204_Crude_Oil_Natural_Gas
+E-5 Penalty & Interest-Reg, Gas_10205_Penalty_Interest_Reg
+E-6 Penalty & Interest-Hwy. Users, Gas_10206_Penalty_Interest_Hwy_Users
+E-7 Alcohol Fees, Gas_10207_Alcohol_Fees
+F-1 Tax, PetroleumSpecial_10401
+F-2 Penalties & Interest, PetroleumSpecial_10402_Penalty_Interest
+F-3 Environment Assurance Fee, PetroleumSpecial_10403_Environment_Assurance
+G-1 Cigarette Stamps, Tobacco_11801_Cigarette_Stamps
+G-2 Cigar & Other Tobacco Products, Tobacco_11802_Cigar_Other_Tobacco
+G-3 Fair Trade Info, Tobacco_11803_Fair_Trade_Info
+G-4 Licenses-Retail Dealer, Tobacco_11804_Licenses_Retailer_Dealer
+G-5 Licenses-Other, Tobacco_11805_Licenses_Other
+G-6 Contraband (All Types), Tobacco_11806_Contraband
+G-7 Confiscated Tobacco Products, Tobacco_11807_Confiscated_Tobacco
+G-8 Penalty, Tobacco_11808_Penalty
+H-1 Beer Barrellage, Beer_10901_Beer_Barrellage
+H-2 Certificate of Registration, Beer_10902_Certificate_Registration
+H-3 Transportation Permits, Beer_10903_Transportation_Permits
+H-4 Contraband, Beer_10904_Contraband
+H-5 Penalty & Interest, Beer_10905_Penalty_Interest
+H-6 Wholesale Beer, Beer_10906_Wholesale_Beer
+H-7 Wholesale License, Beer_10907_Wholesale_License
+J-1 Registration Fees, MVR_10501_Registration_Fees
+J-2 Drive-Out Tags, MVR_10502_Drive_Out_Tags
+J-3 Temp. Operators Permits, MVR_10503_Temp_Operator_Permit
+J-4 Fines, MVR_10504_Fines
+J-5 Miscellaneous, MVR_10505_Miscellaneous
+J-6 International Registration, MVR_10506_International_Registration
+J-7 Personalized Registration, MVR_10507_Personalized_Registration
+J-8 Handicapped Registration, MVR_10508_Handicapped_Registation
+J-9 Over Weight Truck Fines, MVR_10509_Over_Weight_Truck_Fines
+J-10 Inquiry Information Fees, MVR_10510_Inquiry_Information_Fees
+J-11 Fleet Registration, MVR_10511_Fleet_Registration
+J-12 Trip Permits, MVR_10512_Trip_Permits
+J-13 International Reg.(IFTA), MVR_10513_Int_Reg_IFTA
+J-14 International Reg. (Safety), MVR_10514_Int_Reg_Safety
+J-15 International Reg. (Revenue), MVR_10515_Int_Reg_Revenue
+J-21 International Reg. (Safety Fees), MVR_10521_Int_Reg_Safety_Fees
+MOTOR VEHICLE TITLE, MotorVehicleTitle
+K-1 Tax, MixedDrink_11101_Mixed_Drink
+K-2 Licenses, MixedDrink_11102_Licenses
+P-1 Counties Tax, Business_12001_Counties
+P-2 Cities Tax, Business_12002_Cities
+P-3 Bingo, Business_12003_Bingo_Or_State
+P-4 County Delinquent, Business_12004_County_Delinquent
+P-5 City Delinquent, Business_12005_City_Delinquent
+R-1 Realty Transfer, Privilege_10701_Realty_Transfer
+R-2 Co. Officials Retirement Fees, Privilege_10702_Co_Officials_Retirement_Fees
+R-3 Civil or City Court, Privilege_10703_Civil_City_Court
+R-4 Criminal Cases, Privilege_10704_Criminal_Cases
+R-5 Education, Privilege_10705_Education
+R-6 Criminal Injuries Comp, Privilege_10906_Criminal_Injuries_Comp
+R-7 Penalties, Privilege_10707_Penalties
+R-8 Attorneys Reimbursement, Privilege_10708_Attorneys_Reimbursement
+R-9 Marriage License, Privilege_10709_Marriage_License
+R-10 Tire Tax, Privilege_10710_Tire
+R-11 General Sessions Tax, Privilege_10711_General_Sessions
+R-12 Gen. Sess. Judges Retirement, Privilege_10712_General_Sessions_Judge_Retirement
+R-13 Professional Tax, Privilege_10713_Professional
+R-14 Used Oil, Privilege_10714_Used_Oil
+R-15 Auto Rental Surcharge, Privilege_10715_Auto_Rental_Surcharge
+R-16 Realty Mortgage, Privilege_10716_Realty_Mortgage
+R-17 UCC, Privilege_10717_UCC
+R-18 Attorneys Administrative Fee, Privilege_10718_Attorneys_AdministrativeAlcoholicBeverages_Fee
+S-1 Bottlers, GrossReceipts_10801_Bottlers
+"S-2 Gas, Water, Power & Light", GrossReceipts_10802_Gas_Water_Power_Light
+"S-3 Mixing Bars, Clubs, etc.", GrossReceipts_10803_Mixing_Bars_Clubs
+S-4 Public Utilities - Other, GrossReceipts_10804_Public_Utilities_Other
+S-5 Telephone & Telegraph, GrossReceipts_10805_Telephone_Telegraph
+S-6 Theatres, GrossReceipts_10806_Theatres
+S-7 Fire Arms, GrossReceipts_10807_Fire_Arms
+S-8 T.V.A., TVAInLieu_TVA_TVA_in_Lieu
+S-9 Vending Machines, GrossReceipts_10809_Vending_Machines
+S-10 Bottlers, GrossReceipts_10810_Bottlers
+S-11 Vending Registration, GrossReceipts_10811_Vending_Registration
+T-1 Alcohol Tax, AlcoholicBeverages_11001_Alcohol
+T-2 Wine Tax, AlcoholicBeverages_11002_Wine
+T-3 Licenses, AlcoholicBeverages_11003_Licenses
+T-4 Permits, AlcoholicBeverages_11004_Permits
+T-5 Confiscated Equip. Rolling, AlcoholicBeverages_11005_Confiscated_Equip_Rolling
+T-6 Confiscated Prop. Other, AlcoholicBeverages_11006_Confiscated_Prop_Other
+T-7 Confiscated Alcoholic Bevg. Sale, AlcoholicBeverages_11007_Confiscated_Alcoholic_Bevg_Sale
+T-8 Confisc. Alcoholic Bevg. Tax Pd, AlcoholicBeverages_11008_Confiscated_Alc_Bevg_Tax_Paid
+T-9 Conf. Alcohol Bev. City & Cty 90%, AlcoholicBeverages_11009_Confiscated_Alc_Bvg_City_County_90_Percent
+T-10 Conf. Vehicles City & Cnty 50%, AlcoholicBeverages_11010_Confiscated_Vehicles_City_County_50_Percent
+T-11 Brand Registration, AlcoholicBeverages_110111_Brand_Registration
+T-12 Tn. Wine, AlcoholicBeverages_11012_TN_Wine
+COIN AMUSEMENT - V-1 Coin Tax, CoinAmusement_11901_Coin
+V-2 Penalty & Interest, CoinAmusement_11902_Penalty_Interest
+V-3 Confiscated, CoinAmusement_11903_Confiscated
+SALES (W-1 Sales & Use Tax), Sales_10101_Sales
+X-1 Tax Regular Diesel, MotorVehicleFuel_10301_Regular_Diesel
+X-2 Regular L. P., MotorVehicleFuel_10302_Regular_LP
+X-3 Hwy. Users Diesel, MotorVehicleFuel_10303_Highway_Users_Diesel
+X-4 Hwy. L. P., MotorVehicleFuel_10304_Highway_LP
+X-5 Prepaid Diesel, MotorVehicleFuel_10305_Prepaid_Diesel
+X-6 Penalty & Interest Hwy. Users, MotorVehicleFuel_10306_Penalty_Interest_Highway_Users
+X-7 Penalty & Interest-Reg., MotorVehicleFuel_10307_Penalty_Interest_Regular
+X-8 Dyed Fuel, MotorVehicleFuel_10308_Dyed_Fuel
+Coal Severance, CoalSeverance_11201-11202_Coal_Severance
+Gas & Oil Severance, GasOil_Severance_11301-11302_Gas_Oil_Severance
+GRAND TOTAL, GrandTotal
+R-23 Fingerprinting, Privilege_10723_Fingerprinting
+H-8 Common Carrier Beer Tax, Beer_10908_Common_Carrier
+T-13 Wine Tax, AlcoholicBeverages_11013_Wine
+T-14 Common Spirit Tax, AlcoholicBeverages_11014_Common_Spirit
+T-15 Common Spirit Wine Tax, AlcoholicBeverages_11015_Common_Spirit_Wine
+T-16 Distiller'sTax, AlcoholicBeverages_11016_Distiller
+T-17 Enforcement Tax, AlcoholicBeverages_11017_Enforcement
+T-18 Wine Enforcement Tax, AlcoholicBeverages_11018_Wine_Enforcement
+R-19 Forfeiture of Bonds, Privilege_10719_Forfeiture_Bonds
+R-20 Sex Offenders, Privilege_10720_Sex_Offenders
+R-21 Domestic Violence, Privilege_10721_Domestic_Violence
+R-22 Civil/Legal Rep. Indigents, Privilege_10722_Civil_Legal_Rep_Indigents
+R-24 Public Defender, Privilege_10724_Public_Defenders
+R-25 1992 Increase, Privilege_10725_1992_Increase
+S-12 Vending Decals, GrossReceipts_10812_Vending_Decals
+R-26 Bail Bond Fee, Privilege_10726_Bail_Bond_Fee
+V-4 - License Fee, CoinAmusement_11904_License
+R-27 Aggravated Assault, Privilege_10727_Aggravated_Assault
+R-28 Marriage License Increase 2002, Privilege_10728_Marriage_License_Increase_2002
+V-4 License Fee, CoinAmusement_11904_License
+W-2 State Home Satelite Sales, Sales_10102_State_Home_Satellite
+W-3 State Interstate Telecomm Sales, Sales_10103_State_Interstate_Telecom
+W-4 State Sales 1% Increase 2002, Sales_10104_State_Sale_1_Percent_Increase_2002
+W-5 State Sales Single Article, Sales_10105_State_Sales_Single_Article
+11401-11403 Tax, Franchise_11401-11403_Franchise
+11501-11503 Tax. Excise_11501-11503_Excise, Excise_11501-11503_Excise
+10601   Pre-Income Tax, Income_10601_PreIncome
+10602   6% Tax, Income_10602_6_Percent
+10603  Penalties & Interest, Income_10603_Penalty_Interest
+11601  Inheritance, IGE_11601_Inheritance
+11602 Gift Tax Class A, IGE_11602_Gift_Class_A
+11603  Estate Tax, IGE_11603_Estate
+11604 Generation Skip, IGE_11604_Generation_Skip
+11605 Gift Tax Class B, IGE_11605_Gift_Class_B
+11606 Pre-Gift Tax, IGE_11606_Pre_Gift
+11607 Prepaid Inheritance, IGE_11607_Prepaid_Inheritance
+10201 Tax, Gas_10201_Gas
+10202 Gasoline Highway Users, Gas_10202_Gas_Highway_Users
+10203 Hwy. Users Fuel Permits, Gas_10203_Gas Highway_Users_Fuel_Permits
+10204 Crude Oil & Natural Gas, Gas_10204_Crude_Oil_Natural_Gas
+10205 Penalty & Interest-Reg, Gas_10205_Penalty_Interest_Reg
+10206 Penalty & Interest-Hwy. Users, Gas_10206_Penalty_Interest_Hwy_Users
+10207 Alcohol Fees, Gas_10207_Alcohol_Fees
+10401 Tax, PetroleumSpecial_10401
+10402 Penalties & Interest, PetroleumSpecial_10402_Penalty_Interest
+10403 Environment Assurance Fee, PetroleumSpecial_10403_Environment_Assurance
+11801 Cigarette Stamps, Tobacco_11801_Cigarette_Stamps
+11802 Cigar & Other Tobacco Products, Tobacco_11802_Cigar_Other_Tobacco
+11803 Fair Trade Info, Tobacco_11803_Fair_Trade_Info
+11804 Licenses-Retail Dealer, Tobacco_11804_Licenses_Retailer_Dealer
+11805 Licenses-Other, Tobacco_11805_Licenses_Other
+11806 Contraband (All Types), Tobacco_11806_Contraband
+11807 Confiscated Tobacco Products, Tobacco_11807_Confiscated_Tobacco
+11808 Penalty, Tobacco_11808_Penalty
+10901 Beer Barrellage, Beer_10901_Beer_Barrelage
+10902 Certificate of Registration, Beer_10902_Certificate_Registration
+10903 Transportation Permits, Beer_10903_Transportation_Permits
+10904 Contraband, Beer_10904_Contraband
+10905 Penalty & Interest, Beer_10905_Penalty_Interest
+10906 Wholesale Beer, Beer_10906_Wholesale_Beer
+10907 Wholesale License, Beer_10907_Wholesale_License
+10908 Common Carrier Beer Tax, Beer_10908_Common_Carrier
+10501 Registration Fees, MVR_10501_Registration_Fees
+10502 Drive-Out Tags, MVR_10502_Drive_Out_Tags
+10503 Temp. Operators Permits, MVR_10503_Temp_Operator_Permit
+10504 Fines, MVR_10504_Fines
+10505 Miscellaneous, MVR_10505_Miscellaneous
+10506 International Registration, MVR_10506_International_Registration
+10507 Personalized Registration, MVR_10507_Personalized_Registration
+10508 Handicapped Registration, MVR_10508_Handicapped_Registation
+10509 Over Weight Truck Fines, MVR_10509_Over_Weight_Truck_Fines
+10510 Inquiry Information Fees, MVR_10510_Inquiry_Information_Fees
+10511 Fleet Registration, MVR_10511_Fleet_Registration
+10512 Trip Permits, MVR_10512_Trip_Permits
+10513 International Reg.(IFTA), MVR_10513_Int_Reg_IFTA
+10514 International Reg. (Safety), MVR_10514_Int_Reg_Safety
+10515 International Reg. (Revenue), MVR_10515_Int_Reg_Revenue
+10521 International Reg. (Safety Fees), MVR_10521_Int_Reg_Safety_Fees
+11101 Tax, MixedDrink_11101_Mixed_Drink
+11102 Licenses, MixedDrink_11102_Licenses
+12001 Counties Tax, Business_12001_Counties
+12002 Cities Tax, Business_12002_Cities
+12003, Business_12003_Bingo_Or_State
+12004 County Delinquent, Business_12004_County_Delinquent
+12005 City Delinquent, Business_12005_City_Delinquent
+10701 Realty Transfer, Privilege_10701_Realty_Transfer
+10702 Co. Officials Retirement Fees, Privilege_10702_Co_Officials_Retirement_Fees
+10703 Civil or City Court, Privilege_10703_Civil_City_Court
+10704 Criminal Cases, Privilege_10704_Criminal_Cases
+10705 Education, Privilege_10705_Education
+10706 Criminal Injuries Comp, Privilege_10906_Criminal_Injuries_Comp
+10707 Penalties, Privilege_10707_Penalties
+10708 Attorneys Reimbursement, Privilege_10708_Attorneys_Reimbursement
+10709 Marriage License, Privilege_10709_Marriage_License
+10710 Tire Tax, Privilege_10710_Tire
+10711 General Sessions Tax, Privilege_10711_General_Sessions
+10712 Gen. Sess. Judges Retirement, Privilege_10712_General_Sessions_Judge_Retirement
+10713 Professional Tax, Privilege_10713_Professional
+10714 Used Oil, Privilege_10714_Used_Oil
+10715 Auto Rental Surcharge, Privilege_10715_Auto_Rental_Surcharge
+10716 Realty Mortgage, Privilege_10716_Realty_Mortgage
+10717 UCC, Privilege_10717_UCC
+10718 Attorneys Administrative Fee, Privilege_10718_Attorneys_Administrative_Fee
+10719 Forfeiture of Bonds, Privilege_10719_Forfeiture_Bonds
+10720 Sex Offenders, Privilege_10720_Sex_Offenders
+10721 Domestic Violence, Privilege_10721_Domestic_Violence
+10722 Civil/Legal Rep. Indigents, Privilege_10722_Civil_Legal_Rep_Indigents
+10723 Fingerprinting, Privilege_10723_Fingerprinting
+10724 Public Defender, Privilege_10724_Public_Defenders
+10725 1992 Increase, Privilege_10725_1992_Increase
+10726 Bail Bond Fee, Privilege_10726_Bail_Bond_Fee
+10727 Aggravated Assault, Privilege_10727_Aggravated_Assault
+10728 Marriage License Increase 2002, Privilege_10728_Marriage_License_Increase_2002
+10801 Bottlers, GrossReceipts_10801_Bottlers
+"10802 Gas, Water, Power & Light", GrossReceipts_10802_Gas_Water_Power_Light
+"10803 Mixing Bars, Clubs, etc.", GrossReceipts_10803_Mixing_Bars_Clubs
+10804 Public Utilities - Other, GrossReceipts_10804_Public_Utilities_Other
+10805 Telephone & Telegraph, GrossReceipts_10805_Telephone_Telegraph
+10806 Theatres, GrossReceipts_10806_Theatres
+10807 Fire Arms, GrossReceipts_10807_Fire_Arms
+10809 Vending Machines, GrossReceipts_10809_Vending_Machines
+10810 Bottlers, GrossReceipts_10810_Bottlers
+10811 Vending Registration, GrossReceipts_10811_Vending_Registration
+10812 Vending Decals, GrossReceipts_10812_Vending_Decals
+TVA IN LIEU,TVAInLieu_TVA_TVA_in_Lieu
+11001 Alcohol Tax, AlcoholicBeverages_11001_Alcohol
+11002 Wine Tax, AlcoholicBeverages_11002_Wine
+11003 Licenses, AlcoholicBeverages_11003_Licenses
+11004 Permits, AlcoholicBeverages_11004_Permits
+11005 Confiscated Equip. Rolling, AlcoholicBeverages_11005_Confiscated_Equip_Rolling
+11006 Confiscated Prop. Other, AlcoholicBeverages_11006_Confiscated_Prop_Other
+11007 Confiscated Alcoholic Bevg. Sale, AlcoholicBeverages_11007_Confiscated_Alcoholic_Bevg_Sale
+11008 Confisc. Alcoholic Bevg. Tax Pd, AlcoholicBeverages_11008_Confiscated_Alc_Bevg_Tax_Paid
+11009 Conf. Alcohol Bev. City & Cty 90%, AlcoholicBeverages_11009_Confiscated_Alc_Bvg_City_County_90_Percent
+11010 Conf. Vehicles City & Cnty 50%, AlcoholicBeverages_11010_Confiscated_Vehicles_City_County_50_Percent
+11011 Brand Registration, AlcoholicBeverages_110111_Brand_Registration
+11012 Tn. Wine, AlcoholicBeverages_11012_TN_Wine
+11013 Wine Tax, AlcoholicBeverages_11013_Wine
+11014 Common Spirit Tax, AlcoholicBeverages_11014_Common_Spirit
+11015 Common Spirit Wine Tax, AlcoholicBeverages_11015_Common_Spirit_Wine
+11016 Distiller'sTax, AlcoholicBeverages_11016_Distiller
+11017 Enforcement Tax, AlcoholicBeverages_11017_Enforcement
+11018 Wine Enforcement Tax, AlchoholicBeverages_11018_Wine_Enforcement
+COIN AMUSEMENT - 11901 Coin Tax, CoinAmusement_11901_Coin
+11902 Penalty & Interest, CoinAmusement_11902_Penalty_Interest
+11903 Confiscated, CoinAmusement_11903_Confiscated
+11904 License Fee, CoinAmusement_11904_License
+SALES (10101 Sales ), Sales_10101_Sales
+10102 State Home Satelite Sales, Sales_10102_State_Home_Satellite
+10103 State Interstate Telecomm Sales, Sales_10103_State_Interstate_Telecom
+10104 State Sales 1% Increase 2002, Sales_10104_State_Sale_1_Percent_Increase_2002
+10105 State Sales Single Article, Sales_10105_State_Sales_Single_Article
+10301 Tax Regular Diesel, MotorVehicleFuel_10301_Regular_Diesel
+10302 Regular L. P., MotorVehicleFuel_10302_Regular_LP
+10303 Hwy. Users Diesel, MotorVehicleFuel_10303_Highway_Users_Diesel
+10304 Hwy. L. P., MotorVehicleFuel_10304_Highway_LP
+10305 Prepaid Diesel, MotorVehicleFuel_10305_Prepaid_Diesel
+10306 Penalty & Interest Hwy. Users, MotorVehicleFuel_10306_Penalty_Interest_Highway_Users
+10307 Penalty & Interest-Reg., MotorVehicleFuel_10307_Penalty_Interest_Regular
+10308 Dyed Fuel, MotorVehicleFuel_10308_Dyed_Fuel
+Coal Severance 11201-11202, CoalSeverance_11201-11202_Coal_Severance
+Gas & Oil Severance 11301-11302, GasOil_Severance_11301-11302_Gas_Oil_Severance
+12003 State Tax, Business_12003_Bingo_Or_State
+SALES -  10101 Sales, Sales_10101_Sales
+11905 License Fee Penalty & Interest, CoinAmusement_11905_License_Penalty_Interest
+10729 Drug Violation Cases, Privilege_10729_Drug_Violation_Cases
+10730 Sexual Assault, Privilege_10730_Sexual_Assault
+10731 Drug Violation -No Treatment, Privilege_10731_Drug_Vioolation_No_Treatment
+10732 Driving While Impaired, Privilege_10732_DWI
+Unauthorized Substance-14801 Marijuana, MiscTaxes_14801_Marijuana
+14802 Cocaine, MiscTaxes_14802_Cocaine
+14803 Other Drugs, MiscTaxes_14803_Other_Drugs
+14804 Alcohol, MiscTaxes_148804_Alcohol
+14805 Penalty & Interest, MiscTaxes_14805_Penalty_Interest
+14806 Stamps, MiscTaxes_14806_Stamps
+10733 Municipal Training Education, Privilege_10733_Municipal_Training_Education
+10734 Blood Alcohol, Privilege_10734_Blood_Alcohol
+10102 State Cable TV, Sales_10102_State_Cable_TV
+10735 Litigation, Privilege_10735_Litigation
+10601  Pre-Income Tax, Income_10601_PreIncome
+10602  6% Tax, Income_10602_6_Percent
+11901 Coin Tax, CoinAmusement_11901_Coin
+11201-11202 Tax, CoalSeverance_11201-11202_Coal_Severance
+11301-11302 Tax, GasOil_Severance_11301-11302_Gas_Oil_Severance
+14801 Marijuana, MiscTaxes_14801_Marijuana
+10736 Alcohol Drug Treatment Fee,  Privilege_10736_Alcohol_Drug_Treatment_Fee
+10106 State Sales 5.5% Food, Sales_10106_State_Food_Tax
+10737 Drag Racing Fine, Privilege_10737_Drag_Racing_Fine
+10738 Drug Testing Fee, Privilege_10738_Drug_Testing_Fee
+10739 Victim Notification Fund, Privilege_10739_Victim_Notification_Fund
+12006 Class 1, Business_12006_Business_Class_1
+12007 Class 2, Business_12007_Business_Class_2
+12008 Class 3 (Services), Business_12008_Business_Class_3
+12009 Class 4 Contractors, Business_12009_Business_Class_4
+12010 Class 5 Ind Loan TH, Business_12010_Business_Class_5
+12013 Voluntary Disclosure State, Business_12013_Voluntary_Disclosure_State
+12014 Voluntary Disclosure Local, Business_12014_Voluntary Disclosure_Local
+12006-12009-Class 1-4, Business_12006-12009_Business_Class_1_4
+12010 Class 5 Industrial  Loan & Thrift, Business_1210_Business_Class_5
+12006 12009-Class 1-4, Business_12006-12009_Business_Class_1_4
+12011 Transient Vendor, Business_12011_Transient_Vendor
+12012  Audit P & I, Business_12012_Audit_Penalty_Interest
+10740 Professional Athletes, Privilege_10740_Professional_Athletes
+"12011 Transient Vendor, Flea Mkt & Other", Business_12011_Transient_Vendor
+10741 Ignition Interlock Device, Privilege_10741_Ignition_Interlock
+10742 Cash Bond Forfeiture, Privilege_10742_Cash_Bond_Forfeiture
+10107 Prepaid Wireless, Sales_10107_Prepaid_Wireless
+10743 Criminal Judical Education, Privilege_10743_Criminal_Judicial_Education
+10744 P. Defender/D. Attorney Expungement, Privilege_10744_Expungement
+10106 State Sales 5.25% Food, Sales_10106_State_Food_Tax
+10309 Compressed Natural Gas-Dealer Permit, MotorVehicleFuel_10309_CNG_Dealer_Permit
+11401-11403 Franchise, Franchise_11401-11403_Franchise
+11501-11503 Excise, Excise_11501-11503_Excise
+12101 F&E Est Payments, F&E_12101_Estimated_F&E_Payments
+10106 State Sales 5.00% Food, Sales_10106_State_Food_Tax
+Local Sales Tax, LocalSales_LocalSales_Local_Sales
+Local Business Tax, LocalBusiness_LocalBusiness_Local_Business
+Local Business Tax Fees, LocalBusiness_LocalBusinessFees_Local_Business_Fees
+Mineral Tax, Mineral_Mineral_Mineral_Tax
+10310 Carrier Dyed Fuel, MotorVehicleFuel_10310_Carrier_Dyed_Fuel
+TOTAL MISC.TAXES, TotMisc_TotMisc_Total Miscellaneous 
+10745 Enviromental Fees,  Privilege_10745_Environmental_Fees
+10746 Human Trafficking GenFd, Privilege_10746_Human_Trafficking_General_Fund
+10747 Motor Vehicle Recycler, Privilege_10747_Motor_Vehicle_Recycler
+10748 Human Trafficking LawEnf, Privilege_10748_Human_Trafficking_Law_Enforcement
+10749 Human Trafficking D.A.Gen, Privilege_10749_Human_Trafficking_DA
+10750 Fantasy Sports, Privilege_10750_Fantasy_Sports
+10751 Vet Drug Violation, Privilege_10751_Vet_Drug_Violation
+11809 Vending Machines, PROBLEM!!!!
+10109 Transportation Equity, Sales_10109_Transporation_Equity
+10106 State Sales 4.00% Food, Sales_10106_State_Food_Tax
+10110 911 Board, Sales_10110_911_Board
+10530 Electronic Vehicle Fee, MVR_10530_Electric_Vehicle_Fee
+11002 Wine Tax & High Alcohol Beer, AlcoholicBeverages_11002_Wine
+11013 Wine Tax (Winery), AlcoholicBeverages_11013_Wine
+10106 State Sales  Food, Sales_10106_State_Food_Tax
+10530 Electric Vehicle Fee, MVR_10530_Electric_Vehicle_Fee
+10602  Tax, Income_10602_6_Percent
+10106 State Sales Food, Sales_10106_State_Food_Tax
+INSURANCE VERIFICATION*, InsuranceVerification_InsuranceVerification_Insurance_Verification
+10752 Advanced Age Adult Abuse Violations, Privilege_10753_Advanced_Age_Adult_Abuse
+10753 Telecom, Privilege_107533_telecom
+10101 Sales, Sales_10101_Sales
+11809 LDR Penalty, Tobacco_11809_LDR_Penalty
+10754 Adult Performance Business Tax, Privilege_10754_Adult_Performance_Business
+10755 Pharmacy Board Fine, Privilege_10755_Pharmacy_Board_Fine
+10756 Medical Board Fine, Privilege_10756_Medical_Board_Fine
+10757 Forfeiture of Property, Privilege_10757_Forfeiture_Property
+10758 Crime Impersonation First Response or Police, Privilege_10758_Crime_Impersonation_First_Response_Police
+10759 Crime Exposure HBV/HCV & Suicide, Privilege_10759_Crime_Exposure_HBV_HCV_Suicide
+10758 Impersonation First Response or Police, Privilege_10758_Crime_Impersonation_First_Response_Police
+10759 Exposure HBV/HCV & Suicide, Privilege_10759_Crime_Exposure_HBV_HCV_Suicide
+10760 Misrepresentation to TennCare, Privilege_10760_Misrepresentation_TennCare
+10761 Confinement Cost of Juveniles, Privilege_10761_Confinment_Cost_Juveniles
+10762 OCJP Child Like Doll Fine, Privilege_10762_OCJP_Child_Like_Doll
+10760 Misrepresentation of TennCare, Privilege_10760_Misrepresentation_TennCare
+10108 Vendor's Compensation, Sales_10108_Vendor_Compensation
+10111  Hemp-Derived Cannabinoid Collections, Sales_10111_Hemp_Derived_Cannabinoid
+11810 Tobacco Vapor Products, Tobacco_11810_Tabacco_Vapor_Products
+17001 Wholesale Hemp Tax, Hemp_17001_Wholesale_Hemp
+17002 Hemp Brand Registration, Hemp_17002_Hemp_Brand_Registration
+10763 Court Clerk Continuing Education, Privilege_10763_Court_Clerk_Continuing_Education
+10309 CNG-Dealer Permit, MotorVehicleFuel_10309_CNG_Dealer_Permit
+10758 Crime Impact First Response or Police, Privilege_10758_Crime_Impersonation_First_Response_Police
+10759 Crime Exp HBV/HCV & Suicide, Privilege_10759_Crime_Exposure_HBV_HCV_Suicide
