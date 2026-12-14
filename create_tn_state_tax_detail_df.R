@@ -191,7 +191,6 @@ input_july_2015_2025 <- file_dates %>%
   filter(date >= "2015-01-01" & date <= "2026-02-01" & month(date) == 7) %>%
   expand_grid(dat_july)
 
-
 sheets <- c(
   "Pg3",
   "Pg4",
@@ -207,13 +206,6 @@ input_012015_022026 <- file_dates %>%
   bind_rows(input_july_2015_2025) %>% ### add July back into time span
   mutate(skip_lines = 3) %>%
   mutate(file = file.path("Data", file))
-
-tax_012015_022026 <- pmap(input_012015_022026, make_a_df) %>%
-  bind_rows() %>%
-  filter(!is.na(tax)) %>%
-  filter(!tax == "TOTAL") %>%
-  filter(!tax == "CLASS OF TAX") %>%
-  filter(!(is.na(last_fy) & is.na(current_fy)))
 
 ################################# March 2026 through Current (September 2026)
 sheets_new <- "Collections Detail MTD"
@@ -232,22 +224,45 @@ input <- bind_rows(
   input_102002_092013,
   input_102013_122014,
   input_012015_022026,
-  newer) 
+  newer
+)
+
 
 state_tax_detail <- pmap(input, make_a_df)
 
+### Import unified tax names
 tax_names <- read_csv("unified_tax_names.csv")
+
+### Cleanup
+rm(list = ls(pattern = "^input|^dat|^file|^newer|sheets"))
 
 tn_state_tax_detail <- state_tax_detail %>%
   bind_rows() %>%
+  select(-c(gain_loss, percent_delta)) %>%
   filter(!(is.na(last_fy) & is.na(current_fy))) %>%
   filter(!is.na(tax)) %>%
   filter(!tax == "TOTAL") %>%
   filter(!tax == "CLASS OF TAX") %>%
-  
+  mutate(fiscal_year = as.integer(fiscal_year)) %>%
+  mutate(across(last_fy:current_fy, as.numeric)) %>%
+  inner_join(tax_names, by = "tax") %>%
+  separate(
+    unified_name,
+    into = c("tax_grouping", "tax_detail", "description"),
+    sep = "_",
+    extra = "merge",
+    fill = "right"
+  ) %>%
+  mutate(
+    tax_grouping_2026 = ifelse(
+      str_detect(tax_grouping, c("Franchise|Excise|F&E")),
+      "F&E",
+      tax_grouping
+    )
+  )
 
 
-#a <- as.data.frame(unique(tax$tax)) %>%
- # arrange()
-
-
+rollup <- tn_state_tax_detail %>%
+  group_by(date, tax_grouping_2026) %>%
+  summarise(total = sum(current_fy)) %>%
+  mutate(total = format(total, scientific = FALSE))

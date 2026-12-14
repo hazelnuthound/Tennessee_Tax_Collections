@@ -52,7 +52,7 @@ J-13 International Reg.(IFTA), MVR_10513_Int_Reg_IFTA
 J-14 International Reg. (Safety), MVR_10514_Int_Reg_Safety
 J-15 International Reg. (Revenue), MVR_10515_Int_Reg_Revenue
 J-21 International Reg. (Safety Fees), MVR_10521_Int_Reg_Safety_Fees
-MOTOR VEHICLE TITLE, MotorVehicleTitle
+MOTOR VEHICLE TITLE, MotorVehicleTitle_MotorVehicleTitle_Motor_Vehicle_Title
 K-1 Tax, MixedDrink_11101_Mixed_Drink
 K-2 Licenses, MixedDrink_11102_Licenses
 P-1 Counties Tax, Business_12001_Counties
@@ -258,7 +258,7 @@ TVA IN LIEU,TVAInLieu_TVA_TVA_in_Lieu
 11015 Common Spirit Wine Tax, AlcoholicBeverages_11015_Common_Spirit_Wine
 11016 Distiller'sTax, AlcoholicBeverages_11016_Distiller
 11017 Enforcement Tax, AlcoholicBeverages_11017_Enforcement
-11018 Wine Enforcement Tax, AlchoholicBeverages_11018_Wine_Enforcement
+11018 Wine Enforcement Tax, AlcoholicBeverages_11018_Wine_Enforcement
 COIN AMUSEMENT - 11901 Coin Tax, CoinAmusement_11901_Coin
 11902 Penalty & Interest, CoinAmusement_11902_Penalty_Interest
 11903 Confiscated, CoinAmusement_11903_Confiscated
