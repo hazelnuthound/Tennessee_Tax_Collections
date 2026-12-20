@@ -16,11 +16,10 @@ make_a_df <- function(file, date, sheet, skip_lines) {
   df <- read_excel(
     path = file,
     sheet = sheet,
-    skip = skip_lines,
-    # n_max = 55,
+    range = cell_limits(c(skip_lines + 1, NA), c(NA, NA)),
     col_types = "text"
   ) %>%
-    select(where(~ !all(is.na(.)))) %>%
+    select(1:8) %>%
     set_names(nms) %>%
     mutate(
       date = date,
@@ -38,11 +37,11 @@ file_dates <- tibble(
 )
 
 ################################# July 1998 through June 2000
-older_sheets <- "P05-"
+older_sheets <- "P01-"
 
 input_071998_062000 <- file_dates %>%
   filter(date >= "1998-07-01" & date <= "2000-06-01") %>%
-  filter(!date == "1998-11-01") %>% #### No data
+  #filter(!date == "1998-11-01") %>% #### No data
   expand_grid(older_sheets) %>%
   mutate(
     sheet_suffix_month = str_pad(
@@ -56,17 +55,16 @@ input_071998_062000 <- file_dates %>%
   ) %>%
   mutate(
     sheet = paste0(older_sheets, sheet_suffix),
-    skip_lines = 3,
+    skip_lines = 4,
     file = file.path("Data", file)
   ) %>%
   select(!c(starts_with("sheet_suffix"), older_sheets))
 
 ################################# July 2000 through September 2002
-older_sheets <- "P03-"
+older_sheets <- "P01-"
 
 input_072000_092002 <- file_dates %>%
   filter(date >= "2000-07-01" & date <= "2002-09-01") %>%
-  # filter(date >= "1998-07-01" & date <= "2002-09-01")
   filter(!month(date) == 7) %>% ### remove July in this time span
   expand_grid(older_sheets) %>%
   mutate(
@@ -81,21 +79,20 @@ input_072000_092002 <- file_dates %>%
   ) %>%
   mutate(
     sheet = paste0(older_sheets, sheet_suffix),
-    skip_lines = 3,
+    skip_lines = 9,
     file = file.path("Data", file)
   ) %>%
   select(!c(starts_with("sheet_suffix"), older_sheets)) %>%
   mutate(
     sheet = case_when(
-      date == as.Date("2002-01-01") & sheet == "P03-0102" ~ "p03-0102",
-      #      date <= as.Date("2000-06-01")  ~ sub(sheet, "P03", "P05"),
-      #
+      date == as.Date("2002-01-01") & sheet == "P01-0102" ~ "p01-0102",
+
       TRUE ~ sheet
     )
   )
 
 ################################# October 2002 through September 2013
-older_sheets <- "P03-"
+older_sheets <- "P01-"
 
 input_102002_092013 <- file_dates %>%
   filter(date >= "2002-10-01" & date <= "2013-09-01") %>%
@@ -112,27 +109,27 @@ input_102002_092013 <- file_dates %>%
   ) %>%
   mutate(
     sheet = paste0(older_sheets, sheet_suffix),
-    skip_lines = 3,
+    skip_lines = 9,
     file = file.path("Data", file)
   ) %>%
   select(!c(starts_with("sheet_suffix"), older_sheets)) %>%
   mutate(
     sheet = case_when(
-      date == as.Date("2003-04-01") & sheet == "P03-0403" ~ "P03-0304",
-      date == as.Date("2013-02-01") & sheet == "P03-0213" ~ "P03-0213)",
+      date == as.Date("2003-04-01") & sheet == "P01-0403" ~ "P01-0304",
+      date == as.Date("2013-07-01") & sheet == "P01-0713" ~ "P1-0713",
+      date == as.Date("2013-08-01") & sheet == "P01-0813" ~ "P1-0813 ",
+      #### Requires a space at the end of the sheet name to match the actual sheet name in the Excel file
 
       TRUE ~ sheet
     )
   )
 
 ################################# October 2013 - December 2014
-older_sheets <-
-  c("P03-", "P04-", "P05-")
+older_sheets <- "P01-"
 
 input_102013_122014 <- file_dates %>%
   filter(date >= "2013-10-01" & date <= "2014-12-01") %>%
   expand_grid(older_sheets) %>%
-  # bind_rows(input_july14) %>%
   mutate(
     sheet_suffix_month = str_pad(
       string = month(date),
@@ -145,43 +142,19 @@ input_102013_122014 <- file_dates %>%
   ) %>%
   mutate(
     sheet = paste0(older_sheets, sheet_suffix),
-    skip_lines = 3,
+    skip_lines = 9,
     file = file.path("Data", file)
   ) %>%
   select(!c(starts_with("sheet_suffix"), older_sheets)) %>%
   mutate(
     sheet = case_when(
-      date == as.Date("2013-11-01") & sheet == "P03-1113" ~ "P3-1113",
-      date == as.Date("2013-11-01") & sheet == "P04-1113" ~ "P4-1113",
-      date == as.Date("2013-11-01") & sheet == "P05-1113" ~ "P5-1113",
+      date == as.Date("2014-03-01") & sheet == "P01-0314" ~ "Pg1",
 
-      date == as.Date("2013-12-01") & sheet == "P03-1213" ~ "P3-1213",
-      date == as.Date("2013-12-01") & sheet == "P04-1213" ~ "P4-1213",
-      date == as.Date("2013-12-01") & sheet == "P05-1213" ~ "P5-1213",
+      date == as.Date("2014-09-01") & sheet == "P01-0914" ~ "P01-1014",
 
-      date == as.Date("2014-01-01") & sheet == "P03-0114" ~ "P3-0114",
-      date == as.Date("2014-01-01") & sheet == "P04-0114" ~ "P4-0114",
-      date == as.Date("2014-01-01") & sheet == "P05-0114" ~ "P5-0114",
+      date == as.Date("2014-11-01") & sheet == "P01-1114" ~ "P01-1014",
 
-      date == as.Date("2014-03-01") & sheet == "P03-0314" ~ "Pg3",
-      date == as.Date("2014-03-01") & sheet == "P04-0314" ~ "Pg4",
-      date == as.Date("2014-03-01") & sheet == "P05-0314" ~ "Pg5",
-
-      date == as.Date("2014-07-01") & sheet == "P03-0714" ~ "P02-0714",
-      date == as.Date("2014-07-01") & sheet == "P04-0714" ~ "P03-0714",
-      date == as.Date("2014-07-01") & sheet == "P05-0714" ~ "P04-0714",
-
-      date == as.Date("2014-09-01") & sheet == "P03-0914" ~ "P03-1014",
-      date == as.Date("2014-09-01") & sheet == "P04-0914" ~ "P04-1014",
-      date == as.Date("2014-09-01") & sheet == "P05-0914" ~ "P05-1014",
-
-      date == as.Date("2014-11-01") & sheet == "P03-1114" ~ "P03-1014",
-      date == as.Date("2014-11-01") & sheet == "P04-1114" ~ "P04-1014",
-      date == as.Date("2014-11-01") & sheet == "P05-1114" ~ "P05-1014",
-
-      date == as.Date("2014-12-01") & sheet == "P03-1214" ~ "P03-1014",
-      date == as.Date("2014-12-01") & sheet == "P04-1214" ~ "P04-1014",
-      date == as.Date("2014-12-01") & sheet == "P05-1214" ~ "P05-1014",
+      date == as.Date("2014-12-01") & sheet == "P01-1214" ~ "P01-1014",
 
       TRUE ~ sheet
     )
@@ -205,7 +178,7 @@ input_012015_022026 <- file_dates %>%
   filter(!month(date) == 7) %>% ### remove July in this time span
   expand_grid(dat_sheets) %>%
   bind_rows(input_july_2015_2025) %>% ### add July back into time span
-  mutate(skip_lines = 7) %>%
+  mutate(skip_lines = 9) %>%
   mutate(file = file.path("Data", file)) %>%
   mutate(
     sheet = case_when(
@@ -214,9 +187,6 @@ input_012015_022026 <- file_dates %>%
       TRUE ~ sheet
     )
   )
-
-
-test2 <- pmap(input_012015_022026, make_a_df) %>% bind_rows()
 
 ################################# March 2026 through Current (September 2026)
 sheets_new <- "Collections Summary MTD"
@@ -228,7 +198,6 @@ newer <- file_dates %>%
   mutate(file = file.path("Data", file)) %>%
   rename(sheet = sheets_new)
 
-#test <- pmap(newer, make_a_df) %>% bind_rows()
 ################################# Put input data frames together
 input <- bind_rows(
   input_071998_062000,
@@ -239,59 +208,43 @@ input <- bind_rows(
   newer
 )
 
-state_tax_detail <- pmap(input, make_a_df)
+state_tax <- pmap(input, make_a_df)
+
 
 ### Import unified tax names
-tax_names <- read_csv("unified_tax_names.csv")
+#tax_names <- read_csv("unified_tax_names.csv")
 
 ### Cleanup
 rm(list = ls(pattern = "^input|^dat|^file|^newer|sheets"))
 
-tn_state_tax_detail <- state_tax_detail %>%
+tn_state_tax <- state_tax %>%
   bind_rows() %>%
-  select(-c(gain_loss, percent_delta)) %>%
-  filter(!(is.na(last_fy) & is.na(current_fy))) %>%
-  filter(!is.na(tax)) %>%
-  filter(!tax == "TOTAL") %>%
+  select(-starts_with("col")) %>%
+  select(-starts_with("last_")) %>%
+  filter(!(is.na(tax))) %>%
+  filter(!str_starts(tax, "/RE")) %>%
+  filter(!tax == "End of worksheet") %>%
+  filter(!tax == "MACRO: Z") %>%
   filter(!tax == "CLASS OF TAX") %>%
-  mutate(fiscal_year = as.integer(fiscal_year)) %>%
-  mutate(across(last_fy:current_fy, as.numeric)) %>%
-  inner_join(tax_names, by = "tax") %>%
-  separate(
-    unified_name,
-    into = c("tax_grouping", "tax_detail", "description"),
-    sep = "_",
-    extra = "merge",
-    fill = "right"
+  filter(!tax == "Local Government") %>%
+  mutate(
+    tax = case_when(
+      str_detect(tax, "Inheritance") ~ "Inheritance, Gift & Estate",
+      str_detect(tax, "TVA") ~ "TVA - In Lieu",
+      str_detect(tax, "Mixed") ~ "Mixed Drink (LBD)",
+      str_detect(tax, "Petroleum") ~ "Petroleum Special",
+      tax == "Motor Vehicle Reg." ~ "Motor Vehicle Registration",
+      tax == "TOTAL" ~ "TOTAL STATE COLLECTIONS",
+
+      TRUE ~ tax
+    )
   ) %>%
   mutate(
-    tax_grouping_2026 = ifelse(
-      str_detect(tax_grouping, c("Franchise|Excise|F&E")),
-      "F&E",
-      tax_grouping
-    )
+    fiscal_year = as.integer(fiscal_year),
+    current_fy = as.numeric(current_fy)
   )
 
-rollup <- tn_state_tax_detail %>%
-  group_by(date, tax_grouping_2026) %>%
-  summarise(total = sum(current_fy)) %>%
-  mutate(total = format(total, scientific = FALSE)) %>%
-  ungroup()
+sort(unique(tn_state_tax$tax))
 
-
-gt <- rollup %>%
-  filter(tax_grouping_2026 == "GrandTotal") %>%
-  mutate(total = as.numeric(total)) %>%
-  filter(date >= "2020-01-01")
-
-plot(
-  gt$date,
-  gt$total,
-  type = "l",
-  xlab = "Date",
-  ylab = "Total Tax Revenue",
-  main = "Total Tax Revenue Over Time"
-)
-
-
-unique(rollup$tax_grouping_2026)
+coin <- tn_state_tax %>%
+  filter(str_detect(tax, "Unauth"))
