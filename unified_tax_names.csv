@@ -114,7 +114,7 @@ X-6 Penalty & Interest Hwy. Users, MotorVehicleFuel_10306_Penalty_Interest_Highw
 X-7 Penalty & Interest-Reg., MotorVehicleFuel_10307_Penalty_Interest_Regular
 X-8 Dyed Fuel, MotorVehicleFuel_10308_Dyed_Fuel
 Coal Severance, CoalSeverance_11201-11202_Coal_Severance
-Gas & Oil Severance, GasOil_Severance_11301-11302_Gas_Oil_Severance
+Gas & Oil Severance, GasOilSeverance_Severance_11301-11302_Gas_Oil_Severance
 GRAND TOTAL, GrandTotal
 R-23 Fingerprinting, Privilege_10723_Fingerprinting
 H-8 Common Carrier Beer Tax, Beer_10908_Common_Carrier
@@ -277,7 +277,7 @@ SALES (10101 Sales ), Sales_10101_Sales
 10307 Penalty & Interest-Reg., MotorVehicleFuel_10307_Penalty_Interest_Regular
 10308 Dyed Fuel, MotorVehicleFuel_10308_Dyed_Fuel
 Coal Severance 11201-11202, CoalSeverance_11201-11202_Coal_Severance
-Gas & Oil Severance 11301-11302, GasOil_Severance_11301-11302_Gas_Oil_Severance
+Gas & Oil Severance 11301-11302, GasOilSeverance_Severance_11301-11302_Gas_Oil_Severance
 12003 State Tax, Business_12003_Bingo_Or_State
 SALES -  10101 Sales, Sales_10101_Sales
 11905 License Fee Penalty & Interest, CoinAmusement_11905_License_Penalty_Interest
@@ -285,12 +285,12 @@ SALES -  10101 Sales, Sales_10101_Sales
 10730 Sexual Assault, Privilege_10730_Sexual_Assault
 10731 Drug Violation -No Treatment, Privilege_10731_Drug_Vioolation_No_Treatment
 10732 Driving While Impaired, Privilege_10732_DWI
-Unauthorized Substance-14801 Marijuana, MiscTaxes_14801_Marijuana
-14802 Cocaine, MiscTaxes_14802_Cocaine
-14803 Other Drugs, MiscTaxes_14803_Other_Drugs
-14804 Alcohol, MiscTaxes_148804_Alcohol
-14805 Penalty & Interest, MiscTaxes_14805_Penalty_Interest
-14806 Stamps, MiscTaxes_14806_Stamps
+Unauthorized Substance-14801 Marijuana, UnauthorizedSubstance_14801_Marijuana
+14802 Cocaine, UnauthorizedSubstance_14802_Cocaine
+14803 Other Drugs, UnauthorizedSubstance_14803_Other_Drugs
+14804 Alcohol, UnauthorizedSubstance_148804_Alcohol
+14805 Penalty & Interest, UnauthorizedSubstance_14805_Penalty_Interest
+14806 Stamps, UnauthorizedSubstance_14806_Stamps
 10733 Municipal Training Education, Privilege_10733_Municipal_Training_Education
 10734 Blood Alcohol, Privilege_10734_Blood_Alcohol
 10102 State Cable TV, Sales_10102_State_Cable_TV
@@ -299,8 +299,8 @@ Unauthorized Substance-14801 Marijuana, MiscTaxes_14801_Marijuana
 10602  6% Tax, Income_10602_6_Percent
 11901 Coin Tax, CoinAmusement_11901_Coin
 11201-11202 Tax, CoalSeverance_11201-11202_Coal_Severance
-11301-11302 Tax, GasOil_Severance_11301-11302_Gas_Oil_Severance
-14801 Marijuana, MiscTaxes_14801_Marijuana
+11301-11302 Tax, GasOilSeverance_Severance_11301-11302_Gas_Oil_Severance
+14801 Marijuana, UnauthorizedSubstance_14801_Marijuana
 10736 Alcohol Drug Treatment Fee,  Privilege_10736_Alcohol_Drug_Treatment_Fee
 10106 State Sales 5.5% Food, Sales_10106_State_Food_Tax
 10737 Drag Racing Fine, Privilege_10737_Drag_Racing_Fine
@@ -344,7 +344,7 @@ TOTAL MISC.TAXES, TotMisc_TotMisc_Total Miscellaneous
 10749 Human Trafficking D.A.Gen, Privilege_10749_Human_Trafficking_DA
 10750 Fantasy Sports, Privilege_10750_Fantasy_Sports
 10751 Vet Drug Violation, Privilege_10751_Vet_Drug_Violation
-11809 Vending Machines, PROBLEM!!!!
+11809 Vending Machines, Tobacco_11809_LDR_Penalty
 10109 Transportation Equity, Sales_10109_Transporation_Equity
 10106 State Sales 4.00% Food, Sales_10106_State_Food_Tax
 10110 911 Board, Sales_10110_911_Board
