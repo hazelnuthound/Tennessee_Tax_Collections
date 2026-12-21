@@ -253,14 +253,17 @@ tn_state_tax <- state_tax %>%
     tax_grouping_2026 = ifelse(
       tax %in%
         c("Unauthorized Substance Tax", "Gross Receipts", "Coin Amusement"),
-      "",
-      tax_grouping
+      "Miscellaneous Taxes",
+      tax
+    )
+  ) %>%
+  mutate(
+    tax_grouping_2026 = ifelse(
+      tax %in%
+        c("Excise", "Franchise"),
+      "Franchise & Excise",
+      tax_grouping_2026
     )
   )
 
-
-sort(unique(tn_state_tax$tax))
-
-
-coin <- tn_state_tax %>%
-  filter(str_detect(tax, "Unauth"))
+write_csv(tn_state_tax, "Output/tn_state_tax.csv")
