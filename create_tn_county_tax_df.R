@@ -285,11 +285,11 @@ input_012015_022026 <- file_dates %>%
   )
 
 ################### January 2015 - February 2026 --- input_012015_022026
-######### For September 2014 through December 2014 --- input_092014_122014
-########################## February 2002 - August 2014 --- input_022002_082014
-########### July 2000 - January 2002 --- input_072000_012002
-################ July 1998 - June 2000 --- input_071998_062006
-################ March 2026 - Current (September 2026)
+################### For September 2014 through December 2014 --- input_092014_122014
+################### February 2002 - August 2014 --- input_022002_082014
+################### July 2000 - January 2002 --- input_072000_012002
+################### July 1998 - June 2000 --- input_071998_062006
+################### March 2026 - Current (September 2026) --- newer
 
 input <- bind_rows(
   input_012015_022026,
@@ -389,4 +389,4 @@ county_tax_dat <- bind_rows(older_dat, newer_dat) %>%
   select(-tax) %>%
   rename(tax = tax_better)
 
-write_csv(county_tax_dat, "Output/county_tax_dat.csv")
+write_csv(county_tax_dat, "Output/tn_county_tax_dat.csv")

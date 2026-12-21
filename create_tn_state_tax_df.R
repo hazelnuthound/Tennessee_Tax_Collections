@@ -242,9 +242,25 @@ tn_state_tax <- state_tax %>%
   mutate(
     fiscal_year = as.integer(fiscal_year),
     current_fy = as.numeric(current_fy)
+  ) %>%
+  mutate(
+    tax = case_when(
+      str_detect(tax, "Unauth") ~ "Unauthorized Substance Tax",
+      TRUE ~ tax
+    )
+  ) %>%
+  mutate(
+    tax_grouping_2026 = ifelse(
+      tax %in%
+        c("Unauthorized Substance Tax", "Gross Receipts", "Coin Amusement"),
+      "",
+      tax_grouping
+    )
   )
 
+
 sort(unique(tn_state_tax$tax))
+
 
 coin <- tn_state_tax %>%
   filter(str_detect(tax, "Unauth"))

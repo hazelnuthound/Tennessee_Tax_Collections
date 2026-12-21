@@ -8,7 +8,6 @@ make_a_df <- function(file, date, sheet, skip_lines) {
     path = file,
     sheet = sheet,
     skip = skip_lines,
-    # n_max = 55,
     col_types = "text"
   ) %>%
     select(where(~ !all(is.na(.)))) %>%
@@ -57,7 +56,6 @@ older_sheets <- "P03-"
 
 input_072000_092002 <- file_dates %>%
   filter(date >= "2000-07-01" & date <= "2002-09-01") %>%
-  # filter(date >= "1998-07-01" & date <= "2002-09-01")
   filter(!month(date) == 7) %>% ### remove July in this time span
   expand_grid(older_sheets) %>%
   mutate(
@@ -79,8 +77,7 @@ input_072000_092002 <- file_dates %>%
   mutate(
     sheet = case_when(
       date == as.Date("2002-01-01") & sheet == "P03-0102" ~ "p03-0102",
-      #      date <= as.Date("2000-06-01")  ~ sub(sheet, "P03", "P05"),
-      #
+
       TRUE ~ sheet
     )
   )
@@ -261,8 +258,4 @@ tn_state_tax_detail <- state_tax_detail %>%
     )
   )
 
-
-rollup <- tn_state_tax_detail %>%
-  group_by(date, tax_grouping_2026) %>%
-  summarise(total = sum(current_fy)) %>%
-  mutate(total = format(total, scientific = FALSE))
+write_csv(tn_state_tax_detail, "Output/tn_state_tax_detail_dat.csv")
