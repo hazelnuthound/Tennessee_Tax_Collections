@@ -1,4 +1,4 @@
-tax,date,fiscal_year,tax_grouping,tax_detail,description,tax_grouping_2026,measure,amount
+tax,date,fiscal_year,tax_grouping,tax_detail,description,tax_grouping_2026,measure,value
 A-1 Tax,1998-07-01,1999,Franchise,11401-11403,Franchise,F&E,month,14202613.01
 A-1 Tax,1998-07-01,1999,Franchise,11401-11403,Franchise,F&E,cummulative_fy,14202613.01
 A-2 Tax,1998-07-01,1999,Excise,11501-11503,Excise,F&E,month,87747363.43

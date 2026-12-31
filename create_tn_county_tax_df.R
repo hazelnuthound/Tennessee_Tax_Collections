@@ -387,6 +387,14 @@ county_tax_dat <- bind_rows(older_dat, newer_dat) %>%
   ) %>%
   mutate(fiscal_year = as.integer(fiscal_year)) %>%
   select(-tax) %>%
-  rename(tax = tax_better)
+  rename(tax = tax_better) %>%
+  pivot_longer(
+    cols = c(current_month, fiscal_ytd),
+    names_to = "measure",
+    values_to = "value"
+  )
 
-write_csv(county_tax_dat, "Output/tn_county_tax_dat.csv")
+### Cleanup
+rm(list = ls(pattern = "^input|^dat|^file|^newer|sheets|older"))
+
+write_csv(county_tax_dat, "Output/tn_county_tax.csv")

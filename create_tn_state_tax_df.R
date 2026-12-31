@@ -210,10 +210,6 @@ input <- bind_rows(
 
 state_tax <- pmap(input, make_a_df)
 
-
-### Import unified tax names
-#tax_names <- read_csv("unified_tax_names.csv")
-
 ### Cleanup
 rm(list = ls(pattern = "^input|^dat|^file|^newer|sheets"))
 
@@ -264,6 +260,16 @@ tn_state_tax <- state_tax %>%
       "Franchise & Excise",
       tax_grouping_2026
     )
+  ) %>%
+  arrange(date) %>%
+  group_by(fiscal_year, tax) %>%
+  mutate(cummulative_fy = cumsum(current_fy)) %>%
+  ungroup() %>%
+  rename(month = current_fy) %>%
+  pivot_longer(
+    cols = c(month, cummulative_fy),
+    names_to = "measure",
+    values_to = "value"
   )
 
 write_csv(tn_state_tax, "Output/tn_state_tax.csv")

@@ -1,4 +1,4 @@
-tax,date,fiscal_year,tax_grouping_2026,measure,amount
+tax,date,fiscal_year,tax_grouping_2026,measure,value
 Franchise,1998-07-01,1999,Franchise & Excise,month,14202613.01
 Franchise,1998-07-01,1999,Franchise & Excise,cummulative_fy,14202613.01
 Excise,1998-07-01,1999,Franchise & Excise,month,87747363.43

@@ -256,6 +256,17 @@ tn_state_tax_detail <- state_tax_detail %>%
       "F&E",
       tax_grouping
     )
+  ) %>%
+  select(-last_fy) %>%
+  arrange(date) %>%
+  group_by(fiscal_year, tax) %>%
+  mutate(cummulative_fy = cumsum(current_fy)) %>%
+  ungroup() %>%
+  rename(month = current_fy) %>%
+  pivot_longer(
+    cols = c(month, cummulative_fy),
+    names_to = "measure",
+    values_to = "value"
   )
 
-write_csv(tn_state_tax_detail, "Output/tn_state_tax_detail_dat.csv")
+write_csv(tn_state_tax_detail, "Output/tn_state_tax_detail.csv")
