@@ -57,61 +57,175 @@ ul.task-list li input[type="checkbox"] {
 <section id="tennessee_tax_collections" class="level1">
 <h1>Tennessee_Tax_Collections</h1>
 <p>Creates a long time series of Tennessee Department of Revenue tax collection data.</p>
-<p>The <a href="https://www.tn.gov/revenue.html" title="Tennessee Department of Revenue">Named Link</a> (“TNDOR”)[Named Link] (https://www.tn.gov/revenue/tax-resources/tax-collections-information/monthly-fiscal-year-collections.html) “releases data on tax collections on a monthly basis”. The earliest data availble on the TNDOR website as of December 2026 is for the month of January 2004. Data back to July 1998 is available through <a href="https://archive.org/">Named Link</a> “archive.org”.</p>
+<ul>
+<li><a href="#background-data-sources">Background &amp; Data Sources</a></li>
+<li><a href="#scripts-outputs-variables">Scripts, Outputs, &amp; Variables</a></li>
+<li><a href="#application-food-tax-collections">Application: Food Tax Collections</a></li>
+<li><a href="#alternate-data-source">Alternate Data Source</a></li>
+<li><a href="#extensions">Extensions</a></li>
+</ul>
+<section id="background-data-sources" class="level2">
+<h2 class="anchored" data-anchor-id="background-data-sources">Background &amp; Data Sources</h2>
+<p>The <a href="https://www.tn.gov/revenue.html" title="Tennessee Department of Revenue">Named Link</a> (“TNDOR”)[Named Link] (https://www.tn.gov/revenue/tax-resources/tax-collections-information/monthly-fiscal-year-collections.html) “releases data on tax collections on a monthly basis”. The earliest data availble on the TNDOR website as of December 2026 is for the month of January 2004. Data back to July 1998 is available through <a href="https://archive.org/">Named Link</a> “archive.org”. All spreadsheets used to generate the output datasets are available in the Data directory of this repository.</p>
 <p>The TNDOR tax data is provided in Excel spreadsheets. The readxl::read_excel function requires both the filename and name of the spreadsheet tab to import data in a multi-tab spreadsheet. If the filenames and spreadsheet tabs are consistently named, then importing data from all monthly releases (over 300) files is relatively trivial using an function in the apply family. Unfortunately, there are inconsistencies in the naming strucuture of the TNDOR data. Addressing the naming of spreadsheet tabs is the largest portion of the codebase.</p>
-<p>The general approach of the codebase is to create a general function to import the data using the read_excel function. The general function is then used in conjunction with a the purrr:pmap function and and a dataframe of variables that address the differentiated naming conventions used in the Excel spreadsheet tabs to assemble a unified dataset.</p>
-<p>The codebase comprises three primary scripts to assemble long timeseries datasets from the TNDOR data. 1. create_county_tax_df.R - creates a long time series of county tax collection data. 2. create_state_tax_df.R - creates a long time series of state tax collection data. 3. create_state_tax_detail df.R - creates a long time series of state tax collection data by tax type.</p>
-<p>In the Output directory are three csv files that are the output of the three scripts. The files are: 1. tn_county_tax.csv 2. state_tax_collection.csv 3. state_tax_collection_detail.csv. These files, respectively, are from the data scripts listed above.</p>
+</section>
+<section id="scripts-outputs-variables" class="level2">
+<h2 class="anchored" data-anchor-id="scripts-outputs-variables">Scripts, Outputs, &amp; Variables</h2>
+<p>The general approach of the codebase is to create a general function to import the data using the read_excel function. The general function is then used in conjunction with a the <em>purrr:pmap</em> function and and a dataframe of variables that address the differentiated naming conventions used in the Excel spreadsheet tabs.</p>
+<p>The TNDOR data contains distinct sheets for monthly collections and cummulative fiscal year to date collections. The codebase reads the monthly data and calculates the fiscal year to date values from the monthly data. The codebase does not read the cummulative fiscal year to date data from the spreadsheets. Tennessee’s fiscal year runs from July 1 to June 30. For example, the data for the month of July 2026 and June 2027 are in fiscal year 2027.</p>
+<p>The codebase comprises three primary scripts to assemble long timeseries datasets from the TNDOR data. 1. create_county_tax_df.R - creates a long time series of county tax collection data. 2. create_state_tax_df.R - creates a long time series of state tax collection data. 3. create_state_tax_detail_df.R - creates a long time series of state tax collection data by detailed tax type. The create_state_tax_detail_df.R depends on the file unified_tax_names.csv.</p>
+<p>The Output directory contains three csv files: 1. tn_county_tax.csv 2. state_tax_collection.csv 3. state_tax_collection_detail.csv These files, respectively, are from the data scripts listed above.</p>
 <p>Within each dataset are the following variables:</p>
 <ins>
 tn_county_tax.csv
 </ins>
 <ol type="1">
-<li>county</li>
-<li>date</li>
-<li>fiscal_year</li>
-<li>tax</li>
-<li>measure</li>
-<li>value</li>
+<li>county (The county name “TOTAL” is used in the TNDOR data as the sum of all counties)</li>
+<li>date - In date format yyyy-mm-dd</li>
+<li>fiscal_year - Derived from the date variable<br>
+</li>
+<li>tax - Some taxes are not available for all months. Takes on the following values:
+<ol type="a">
+<li>income<br>
+</li>
+<li>inheritance</li>
+<li>motor_vehicle</li>
+<li>realty - Realty Transfer &amp; Mortgage tax</li>
+<li>state_sales<br>
+</li>
+<li>local_sales<br>
+</li>
+<li>business - State &amp; Local Business tax<br>
+</li>
+<li>mixed_drink - Mixed Drink tax (Liquor By The Drink)<br>
+</li>
+</ol></li>
+<li>measure - Takes on the following values:
+<ol type="a">
+<li>current_month - The value of the tax for the month of the date variable</li>
+<li>fiscal_ytd - The cumulative value of the tax for the fiscal year to date of the date variable</li>
+</ol></li>
+<li>value - Measured in nominal dollars</li>
 </ol>
 <ins>
-state_tax_collection.csv
+tn_state_tax.csv
 </ins>
 <ol type="1">
-<li>tax</li>
-<li>date</li>
-<li>fiscal_year</li>
-<li>tax_grouping_2026</li>
-<li>measure</li>
-<li>amount</li>
+<li>tax - tas as read from spreadsheet</li>
+<li>date - In date format yyyy-mm-dd</li>
+<li>fiscal_year - Derived from the date variable</li>
+<li>tax_grouping_2026 - allows grouping of taxes in terms of the 2026 grouping of taxes<br>
+</li>
+<li>measure - Takes on the following values:
+<ol type="a">
+<li>current_month - The value of the tax for the month of the date variable</li>
+<li>fiscal_ytd - The cumulative value of the tax for the fiscal year to date of the date variable</li>
+</ol></li>
+<li>value - Measured in nominal dollars</li>
 </ol>
 <ins>
-state_tax_collection_detail.csv
+tn_state_tax_detail.csv
 </ins>
 <ol type="1">
-<li>tax</li>
-<li>date<br>
+<li>tax - tax as read from spreadsheet</li>
+<li>date - In date format yyyy-mm-dd<br>
 </li>
-<li>fiscal_year<br>
+<li>fiscal_year - Derived from the date variable<br>
 </li>
-<li>tax_grouping<br>
+<li>tax_grouping - Sorts a specific tax into a broader category. Takes on the following values:
+<ol type="a">
+<li>Franchise<br>
 </li>
-<li>tax_detail</li>
-<li>description<br>
+<li>Excise<br>
 </li>
-<li>tax_grouping_2026</li>
-<li>measure<br>
+<li>Income<br>
 </li>
-<li>amount</li>
+<li>IGE - Inheritance, Gift &amp; Estate tax<br>
+</li>
+<li>Gas<br>
+</li>
+<li>PetroleumSpecial - Petroleum Special tax<br>
+</li>
+<li>Tobacco<br>
+</li>
+<li>Beer<br>
+</li>
+<li>MVR - Motor Vehicle Registration<br>
+</li>
+<li>MotorVehicleTitle - Motor Vehicle Title Fee<br>
+</li>
+<li>MixedDrink - Mixed Drink Tax (Liquor by the Drink)<br>
+</li>
+<li>Business<br>
+</li>
+<li>Privilege<br>
+</li>
+<li>GrossReceipts - Gross Receipts tax<br>
+</li>
+<li>TVAInLieu - TVA In Lieu of tax<br>
+</li>
+<li>AlcoholicBeverages - Alcoholic Beverage tax (Beer, Wine, Liquor)<br>
+</li>
+<li>CoinAmusement - Coin Amusement tax<br>
+</li>
+<li>Sales<br>
+</li>
+<li>MotorVehicleFuel - Motor Vehicle Fuel tax<br>
+</li>
+<li>CoalSeverance - Coal Severance tax<br>
+</li>
+<li>GasOilSeverance - Gas &amp; Oil Severance tax<br>
+</li>
+<li>GrandTotal - Grand Total of all taxes in the TNDOR data<br>
+</li>
+<li>UnauthorizedSubstance - Unauthorized Substance tax<br>
+</li>
+<li>F&amp;E - Franchise &amp; Excise tax<br>
+</li>
+<li>LocalSales - Local Sales tax<br>
+</li>
+<li>LocalBusiness - Local Business tax<br>
+aa. Mineral<br>
+ab. TotMisc - Total Miscellaneous tax<br>
+ac. InsuranceVerification - Insurance Verification tax<br>
+ad. Hemp<br>
+</li>
+</ol></li>
+<li>tax_detail - tax detail as read from spreadsheet</li>
+<li>description - tax description as read from spreadsheet<br>
+</li>
+<li>tax_grouping_2026 - allows grouping of taxes in terms of the 2026 grouping of taxes</li>
+<li>measure - Takes on the following values:
+<ol type="a">
+<li>current_month - The value of the tax for the month of the date variable</li>
+<li>fiscal_ytd - The cumulative value of the tax for the fiscal year to date of the date variable<br>
+</li>
+</ol></li>
+<li>value - Measured in nominal dollars</li>
 </ol>
-<p>The TNDOR provides the tax data in two measures: monthly and cumulative fiscal year. These formats are captured in the variable measure, which takes on two values: (1) current_month and (2) fiscal_ytd. I caluculate the value of fiscal_ytd rom the montly data. I do not explicity read the sheets that presenet the cummulative year to date data from the spreadsheets.</p>
-<p>March 2017, includes some taxes not available in the monthly spreadsheet data. Unfortunately, is does not include motor vehicle or realty taxes. Go to Tax Collections &amp; Reporting https://www.tn.gov/revenue/tax-resources/tax-collections-information.html</p>
-<p>Go to Tax Collections Dashboards https://www.tn.gov/revenue/tax-resources/tax-collections-information/tax-collections-dashboards.html</p>
-<p>Go to Monthly Tax Collection by County https://www.tn.gov/revenue/tax-resources/tax-collections-information/tax-collections-dashboards/monthly-tax-collection-by-county.html</p>
-<p>Choose Fiscal or Calendar Year data presentation. Look near the top left corner of the map of Tennessee.</p>
-<p>Click “View Printable Version”. Look near the top right corner of the map of Tennessee.</p>
-<p>On the pulldown for Year, choose “All”.</p>
-<p>Click “Download Data”. Select to download the data in csv format. Note that the csv file is not encoded at UTF-8 but is encoded as UTF-16. The read_csv function will throw an error unless the proper encoding is specified.</p>
+</section>
+<section id="application-food-tax-collections" class="level2">
+<h2 class="anchored" data-anchor-id="application-food-tax-collections">Application: Food Tax Collections</h2>
+<p>The script food_tax_graphs.R creates a graph of monthly collections of the state food tax. The graph also recognizes the prevailing state food tax rate in effect and the food tax holidays in 2022 &amp; 2024. The output of the script, food_tax_graph.png can be found in the Output folder.</p>
+</section>
+<section id="alternate-data-source" class="level2">
+<h2 class="anchored" data-anchor-id="alternate-data-source">Alternate Data Source</h2>
+<p>The TNDOR provides another source of county level tax data. The advantage of the alternate data source is that it provides more detail of county tax collections. The disadvantages are (1) a more limited time span (from ) and (2) a relatively difficult process to acquire and read the provided data.</p>
+<p>Below are the steps to download and import the data into R: 1. Go to the <a href="https://www.tn.gov/revenue/tax-resources/tax-collections-information/tax-collections-dashboards/monthly-tax-collection-by-county.html" title="TNDOR Monthly Tax Collection by County dashboard">Named Link</a> 2. On the top left corner of the map, make sure the graphic reads “View Data By Calendar Year”. This is my preference. If you prefer fiscal years from the outset, click the graphic until it reads “View Data By Fiscal Year”. 3. Click the “View printable version” graphic at the top right of the map. 4. Click the “Fiscal Year” or “Calendar Year” dropdown menu and select “All”. 5. Click download. I selected the download in csv format. 6. The csv is not encoded as a standard UTF-8 file. Rather, it is encoded as UTF-16LE. Further, the file is tab delimited. You will need to use <em>readr::read_delim</em> or base <em>read.delim</em> to import the data. To account for the encoding, add the code <em>locale = locale(encoding = “UTF-16LE”</em> if you are using read.delim add <em>fileEncoding = “UTF-16LE”</em>. 7. The dataframe will have dates as column names. Have fun pivoting it into something useful.</p>
+<p>If you write the code to make the data usable, the dataset will span back to March 2017. The alternate data overlaps the datset created above on (1) state sales tax; (2) local sales tax; (3) business tax; &amp; (4) mixed drink. The alternate data contains income tax data for time periods where it is omited from the spreadsheet data. The alternate data does not include data on (1) inheritance tax; (2) motor vehicle tax; &amp; (3) realty transfer &amp; mortgage tax.</p>
+<p>The alternate data adds the following: 1. CBID<br>
+2. Coal<br>
+3. Local Occupancy<br>
+4. Mineral<br>
+5. Motor Fuel<br>
+6. Oil &amp; Gas<br>
+7. Privilege<br>
+8. Tobacco</p>
+</section>
+<section id="extensions" class="level2">
+<h2 class="anchored" data-anchor-id="extensions">Extensions</h2>
+<p>There are two primary extensions of the data that are feasible. First, the scope of taxes collected by county can be augmented by combining the spreadsheet-based dataset in this repository with the alternate data source discussed above. The second extension is processing the data on sales and use tax collected by industrial classification.</p>
+</section>
 </section>
 
 </main>

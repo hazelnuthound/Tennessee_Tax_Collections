@@ -1,11 +1,11 @@
 # Tennessee_Tax_Collections
 Creates a long time series of Tennessee Department of Revenue tax collection data.  
 
-- #Background & Data Sources
-- #Scripts, Outputs, & Variables
-- #Application: Food Tax Collections
-- #Alternate Data Source
-= #Extensions
+- [Background & Data Sources] 
+- [Scripts, Outputs, & Variables]
+- [Application: Food Tax Collections]
+- [Alternate Data Source]
+- [Extensions]
 
 ## Background & Data Sources
 The [Named Link](https://www.tn.gov/revenue.html "Tennessee Department of Revenue") ("TNDOR")[Named Link] (https://www.tn.gov/revenue/tax-resources/tax-collections-information/monthly-fiscal-year-collections.html) "releases data on tax collections on a monthly basis".  The earliest data availble on the TNDOR website as of December 2026 is for the month of January 2004.  Data back to July 1998 is available through [Named Link](https://archive.org/) "archive.org". All spreadsheets used to generate the output datasets are available in the Data directory of this repository.  
@@ -109,7 +109,7 @@ The script food_tax_graphs.R creates a graph of monthly collections of the state
 The TNDOR provides another source of county level tax data.  The advantage of the alternate data source is that it provides more detail of county tax collections.  The disadvantages are (1) a more limited time span (from ) and (2) a relatively difficult process to acquire and read the provided data.
 
 Below are the steps to download and import the data into R:
-1. Go to the [Named Link](https://www.tn.gov/revenue/tax-resources/tax-collections-information/tax-collections-dashboards/monthly-tax-collection-by-county.html) "TNDOR Monthly Tax Collection by County dashboard"
+1. Go to the [Named Link](https://www.tn.gov/revenue/tax-resources/tax-collections-information/tax-collections-dashboards/monthly-tax-collection-by-county.html "TNDOR Monthly Tax Collection by County dashboard")
 2. On the top left corner of the map, make sure the graphic reads "View Data By Calendar Year".  This is my preference.  If you prefer fiscal years from the outset, click the graphic until it reads "View Data By Fiscal Year".
 3. Click the "View printable version" graphic at the top right of the map.
 4. Click the "Fiscal Year" or "Calendar Year" dropdown menu and select "All".
