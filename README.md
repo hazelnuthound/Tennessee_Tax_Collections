@@ -9,7 +9,7 @@ Creates a long time series of Tennessee Department of Revenue tax collection dat
 - [Extensions](#extensions)
 
 ## Background & Data Sources
-The [Named Link](https://www.tn.gov/revenue.html "Tennessee Department of Revenue") ("TNDOR")[Named Link] (https://www.tn.gov/revenue/tax-resources/tax-collections-information/monthly-fiscal-year-collections.html) "releases data on tax collections on a monthly basis".  The earliest data availble on the TNDOR website as of December 2026 is for the month of January 2004.  Data back to July 1998 is available through [Named Link](https://archive.org/) "archive.org". All spreadsheets used to generate the output datasets are available in the Data directory of this repository.  
+The [Tennessee Department of Revenue](https://www.tn.gov/revenue.html) ("TNDOR") [releases data on tax collections on a monthly basis](https://www.tn.gov/revenue/tax-resources/tax-collections-information/monthly-fiscal-year-collections.html).  The earliest data availble on the TNDOR website as of December 2026 is for the month of January 2004.  Data back to July 1998 is available through [archive.org](https://archive.org/). All spreadsheets used to generate the output datasets are available in the Data directory of this repository.  
 
 The TNDOR tax data is provided in Excel spreadsheets.  The readxl::read_excel function requires both the filename and name of the spreadsheet tab to import data in a multi-tab spreadsheet.  If the filenames and spreadsheet tabs are consistently named, then importing data from all monthly releases (over 300) files is relatively trivial using an function in the apply family.  Unfortunately, there are inconsistencies in the naming strucuture of the TNDOR data.  Addressing the naming of spreadsheet tabs is the largest portion of the codebase.
 
@@ -110,7 +110,7 @@ The script food_tax_graphs.R creates a graph of monthly collections of the state
 The TNDOR provides another source of county level tax data.  The advantage of the alternate data source is that it provides more detail of county tax collections.  The disadvantages are (1) a more limited time span (from ) and (2) a relatively difficult process to acquire and read the provided data.
 
 Below are the steps to download and import the data into R:
-1. Go to the [Named Link](https://www.tn.gov/revenue/tax-resources/tax-collections-information/tax-collections-dashboards/monthly-tax-collection-by-county.html "TNDOR Monthly Tax Collection by County dashboard")
+1. Go to the [TNDOR Monthly Tax Collection by County dashboard](https://www.tn.gov/revenue/tax-resources/tax-collections-information/tax-collections-dashboards/monthly-tax-collection-by-county.html)
 2. On the top left corner of the map, make sure the graphic reads "View Data By Calendar Year".  This is my preference.  If you prefer fiscal years from the outset, click the graphic until it reads "View Data By Fiscal Year".
 3. Click the "View printable version" graphic at the top right of the map.
 4. Click the "Fiscal Year" or "Calendar Year" dropdown menu and select "All".
