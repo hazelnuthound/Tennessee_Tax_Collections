@@ -1,11 +1,12 @@
 # Tennessee_Tax_Collections
 Creates a long time series of Tennessee Department of Revenue tax collection data.  
 
-- [Background & Data Sources] 
-- [Scripts, Outputs, & Variables]
-- [Application: Food Tax Collections]
-- [Alternate Data Source]
-- [Extensions]
+## Contents
+- [Background & Data Sources](#background--data-sources)
+- [Scripts, Outputs, & Variables](#scripts-outputs--variables)
+- [Application: Food Tax Collections](#application-food-tax-collections)
+- [Alternate Data Source](#alternate-data-source)
+- [Extensions](#extensions)
 
 ## Background & Data Sources
 The [Named Link](https://www.tn.gov/revenue.html "Tennessee Department of Revenue") ("TNDOR")[Named Link] (https://www.tn.gov/revenue/tax-resources/tax-collections-information/monthly-fiscal-year-collections.html) "releases data on tax collections on a monthly basis".  The earliest data availble on the TNDOR website as of December 2026 is for the month of January 2004.  Data back to July 1998 is available through [Named Link](https://archive.org/) "archive.org". All spreadsheets used to generate the output datasets are available in the Data directory of this repository.  
