@@ -224,7 +224,6 @@ input <- bind_rows(
   newer
 )
 
-
 state_tax_detail <- pmap(input, make_a_df)
 
 ### Import unified tax names
@@ -260,11 +259,11 @@ tn_state_tax_detail <- state_tax_detail %>%
   select(-last_fy) %>%
   arrange(date) %>%
   group_by(fiscal_year, tax) %>%
-  mutate(cummulative_fy = cumsum(current_fy)) %>%
+  mutate(fiscal_ytd = cumsum(current_fy)) %>%
   ungroup() %>%
-  rename(month = current_fy) %>%
+  rename(current_month = current_fy) %>%
   pivot_longer(
-    cols = c(month, cummulative_fy),
+    cols = c(current_month, fiscal_ytd),
     names_to = "measure",
     values_to = "value"
   )
